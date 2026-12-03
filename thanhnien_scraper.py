@@ -78,10 +78,24 @@ def article_filter(articles):
 
 def article_extract(relevant_articles):
 
+    article_df = pd.DataFrame(columns=["title", "url", "lastmod", "content", "author", "published_date"])
+    sections_df = pd.DataFrame(columns=["section_title", "section_content"])
+    images_df = pd.DataFrame(columns=["image_url", "image_caption"])
+    videos_df = pd.DataFrame(columns=["video_url", "video_caption"])
+    related_df = pd.DataFrame(columns=["related_article_title", "related_article_url"])
+
     for article in relevant_articles:
         response = requests.get(article["url"])
         soup = BeautifulSoup(response.content, 'html.parser')
-        parser.parse(soup)
+        temp_article_df, temp_sections_df, temp_images_df, temp_videos_df, temp_related_df, temp_result = parser.parse(soup)
+
+        article_df = pd.concat([article_df, temp_article_df], ignore_index=True)
+        sections_df = pd.concat([sections_df, temp_sections_df], ignore_index=True)
+        images_df = pd.concat([images_df, temp_images_df], ignore_index=True)
+        videos_df = pd.concat([videos_df, temp_videos_df], ignore_index=True)
+        related_df = pd.concat([related_df, temp_related_df], ignore_index=True)
+
+    return article_df, sections_df, images_df, videos_df, related_df
 
 
 keywords = [
@@ -104,10 +118,16 @@ for url in urls:
 
 relevant_articles = article_filter(articles)
 
-article_extract(relevant_articles)
+article_df, sections_df, images_df, videos_df, related_df = article_extract(relevant_articles)
 
 df = pd.DataFrame(articles)
 df.to_csv("articles.csv", index=False, encoding="utf-8-sig")
 
 df = pd.DataFrame(relevant_articles)
 df.to_csv("relevant_articles.csv", index=False, encoding="utf-8-sig")
+
+article_df.to_csv("article_data.csv", index=False, encoding="utf-8-sig")
+sections_df.to_csv("sections_data.csv", index=False, encoding="utf-8-sig")
+images_df.to_csv("images_data.csv", index=False, encoding="utf-8-sig")
+videos_df.to_csv("videos_data.csv", index=False, encoding="utf-8-sig")
+related_df.to_csv("related_data.csv", index=False, encoding="utf-8-sig")
