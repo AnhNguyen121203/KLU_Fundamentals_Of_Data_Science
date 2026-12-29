@@ -104,7 +104,7 @@ keywords = [
     "san bay long thanh"
 ]
 start = datetime.date(datetime(2026,1,1))
-end = datetime.date(datetime(2026,12,1))
+end = datetime.date(datetime(2026,12,29))
 
 urls = parse_sitemaps(start, end)
 total = len(urls)

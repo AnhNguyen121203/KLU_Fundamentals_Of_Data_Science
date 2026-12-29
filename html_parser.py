@@ -2,7 +2,7 @@
 # NEWS ARTICLE HTML PARSER
 # Designed for saved Thanh Nien article HTML
 #
-# pip install beautifulsoup4 pandas lxml
+# pip install beautifulsoup4 pandas lxml underthesea
 # ============================================================
 
 from bs4 import BeautifulSoup
@@ -12,6 +12,7 @@ import pandas as pd
 import json
 import re
 import hashlib
+from underthesea import word_tokenize
 
 # ============================================================
 # GENERAL HELPERS
@@ -28,6 +29,27 @@ def clean_text(value):
     value = re.sub(r"\s+", " ", value).strip()
 
     return value or None
+
+
+def tokenize_text(value):
+    """Normalize and tokenize Vietnamese text for storage."""
+
+    value = clean_text(value)
+
+    if not value:
+        return None
+
+    return word_tokenize(value, format="text")
+
+
+def tokenize_values(values):
+    """Tokenize a collection of text values, excluding empty entries."""
+
+    return [
+        tokenized
+        for value in values
+        if (tokenized := tokenize_text(value))
+    ]
 
 
 def get_meta(soup, *, name=None, prop=None):
@@ -290,15 +312,13 @@ def extract_sections(content):
 
                 sections.append({
                     "section_number": section_number,
-                    "section_title": current_title,
-                    "section_text": clean_text(
+                    "section_title": tokenize_text(current_title),
+                    "section_text": tokenize_text(
                         " ".join(current_paragraphs)
                     )
                 })
 
-            current_title = clean_text(
-                element.get_text(" ", strip=True)
-            )
+            current_title = element.get_text(" ", strip=True)
 
             current_paragraphs = []
 
@@ -325,8 +345,8 @@ def extract_sections(content):
 
         sections.append({
             "section_number": section_number,
-            "section_title": current_title,
-            "section_text": clean_text(
+            "section_title": tokenize_text(current_title),
+            "section_text": tokenize_text(
                 " ".join(current_paragraphs)
             )
         })
@@ -657,6 +677,17 @@ def extract_subcategory(soup):
     )
 
 
+def is_video_category(category):
+    """Return whether an article category identifies video content."""
+
+    category = clean_text(category)
+
+    return bool(
+        category
+        and category.casefold() == "video"
+    )
+
+
 # ============================================================
 # MAIN PARSER
 # ============================================================
@@ -707,7 +738,7 @@ def parse_article(soup):
         '[data-role="title"]'
     )
 
-    title = (
+    title = tokenize_text(
         clean_text(
             title_tag.get_text(" ", strip=True)
         )
@@ -717,10 +748,8 @@ def parse_article(soup):
 
     title = (
         title
-        or clean_text(
-            json_article.get("headline")
-        )
-        or get_meta(soup, prop="og:title")
+        or tokenize_text(json_article.get("headline"))
+        or tokenize_text(get_meta(soup, prop="og:title"))
     )
 
     # --------------------------------------------
@@ -731,7 +760,7 @@ def parse_article(soup):
         '[data-role="sapo"]'
     )
 
-    sapo = (
+    sapo = tokenize_text(
         clean_text(
             sapo_tag.get_text(" ", strip=True)
         )
@@ -749,7 +778,7 @@ def parse_article(soup):
         content
     )
 
-    article_text = clean_text(
+    article_text = tokenize_text(
         "\n\n".join(paragraphs)
     )
 
@@ -790,13 +819,11 @@ def parse_article(soup):
     # --------------------------------------------
 
     description = (
-        clean_text(
-            json_article.get("description")
-        )
-        or get_meta(
+        tokenize_text(json_article.get("description"))
+        or tokenize_text(get_meta(
             soup,
             name="description"
-        )
+        ))
     )
 
     published_at = (
@@ -837,19 +864,13 @@ def parse_article(soup):
 
     if isinstance(keywords, str):
 
-        source_keywords = [
-            clean_text(x)
-            for x in keywords.split(",")
-            if clean_text(x)
-        ]
+        source_keywords = tokenize_values(
+            keywords.split(",")
+        )
 
     elif isinstance(keywords, list):
 
-        source_keywords = [
-            clean_text(x)
-            for x in keywords
-            if clean_text(x)
-        ]
+        source_keywords = tokenize_values(keywords)
 
     else:
 
@@ -859,14 +880,14 @@ def parse_article(soup):
         )
 
         source_keywords = (
-            [
-                clean_text(x)
-                for x in keyword_meta.split(",")
-                if clean_text(x)
-            ]
+            tokenize_values(keyword_meta.split(","))
             if keyword_meta
             else []
         )
+
+    source_tags = tokenize_values(
+        extract_tags(soup)
+    )
 
     # --------------------------------------------
     # Word count
@@ -900,7 +921,7 @@ def parse_article(soup):
             domain,
 
         "publisher":
-            publisher,
+            tokenize_text(publisher),
 
         "language":
             soup.html.get("lang")
@@ -917,10 +938,10 @@ def parse_article(soup):
             sapo,
 
         "author":
-            extract_author(
+            tokenize_text(extract_author(
                 json_article,
                 soup
-            ),
+            )),
 
         "published_at":
             published_at,
@@ -929,16 +950,16 @@ def parse_article(soup):
             modified_at,
 
         "category":
-            extract_category(soup),
+            tokenize_text(extract_category(soup)),
 
         "subcategory":
-            extract_subcategory(soup),
+            tokenize_text(extract_subcategory(soup)),
 
         "source_keywords":
             source_keywords,
 
         "source_tags":
-            extract_tags(soup),
+            source_tags,
 
         "word_count":
             word_count,
@@ -1003,6 +1024,16 @@ def parse(html_soup):
     )
 
     article = result["article"]
+
+    if is_video_category(article.get("category")):
+        return (
+            pd.DataFrame(),
+            pd.DataFrame(),
+            pd.DataFrame(),
+            pd.DataFrame(),
+            pd.DataFrame(),
+            []
+        )
 
 
     # ============================================================
