@@ -18,6 +18,39 @@ from underthesea import word_tokenize
 # GENERAL HELPERS
 # ============================================================
 
+STOPWORDS_PATH = Path(__file__).with_name("vietnamese-stopwords.txt")
+
+
+def load_stopwords():
+    """Load Vietnamese stopwords from the project stopword file."""
+
+    if not STOPWORDS_PATH.exists():
+        raise FileNotFoundError(
+            f"Vietnamese stopword file not found: {STOPWORDS_PATH}"
+        )
+
+    with STOPWORDS_PATH.open(encoding="utf-8") as stopword_file:
+        return {
+            word_tokenize(line.strip(), format="text")
+            for line in stopword_file
+            if line.strip()
+        }
+
+
+VIETNAMESE_STOPWORDS = load_stopwords()
+
+STOPWORD_PATTERN = re.compile(
+    r"(?<!\S)(?:{})(?!\S)".format("|".join(
+        re.escape(stopword)
+        for stopword in sorted(
+            VIETNAMESE_STOPWORDS,
+            key=lambda item: len(item),
+            reverse=True
+        )
+    ))
+)
+
+
 def clean_text(value):
     """Normalize whitespace in extracted text."""
 
@@ -40,6 +73,19 @@ def tokenize_text(value):
         return None
 
     return word_tokenize(value, format="text")
+
+
+def remove_stopwords(value):
+    """Remove Vietnamese stopwords from tokenized text."""
+
+    value = clean_text(value)
+
+    if not value:
+        return None
+
+    value = STOPWORD_PATTERN.sub(" ", value)
+
+    return " ".join(value.split()) or None
 
 
 def tokenize_values(values):
@@ -778,8 +824,10 @@ def parse_article(soup):
         content
     )
 
-    article_text = tokenize_text(
-        "\n\n".join(paragraphs)
+    article_text = remove_stopwords(
+        tokenize_text(
+            "\n\n".join(paragraphs)
+        )
     )
 
     # --------------------------------------------
