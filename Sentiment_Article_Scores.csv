@@ -1,45 +1,37 @@
 ﻿Article Number,Source Row,Title,Positive Count,Negative Count,Net Score,Sentiment
 1,0,"Ngôi chùa gần sân_bay Long_Thành có bảo_tháp 13 tầng , không đặt thùng công_đức",0,0,0,Neutral
 2,1,Hình_ảnh cửa_ngõ sân_bay Long_Thành gần 10 năm trước và bây_giờ,1,1,0,Neutral
-3,2,Xem nhanh 20 h ngày 18.12 : Sân_bay Long_Thành lùi khai_thác gần 1 năm ?_| Hồi kết_vụ tranh_chấp tài_sản NSƯT Vũ_Linh,1,0,1,Positive
-4,3,Chính_thức báo_cáo Chính_phủ việc lùi khai_thác sân_bay Long_Thành gần 1 năm,17,4,13,Positive
-5,4,Diện_mạo cửa_ngõ sân_bay Long_Thành,24,0,24,Positive
-6,5,Trải_nghiệm làm hành_khách khởi_hành từ sân_bay Long_Thành sang Bangkok,2,1,1,Positive
-7,6,"Sân_bay Long_Thành có_thể chậm 10 tháng , vì_sao nhiều doanh_nghiệp ' thở_phào ' ?",1,5,-4,Negative/Cautionary
-8,7,Lùi sân_bay Long_Thành tới tháng 10.2027 : Không thiệt mà_còn có lợi ?,15,10,5,Positive
-9,8,Đề_xuất lùi khai_thác sân_bay Long_Thành sang cuối 2027,21,15,6,Positive
-10,9,Những ' hành_khách ' đầu_tiên trải_nghiệm siêu sân_bay Long_Thành,13,1,12,Positive
-11,10,Thuê thần đèn dời nhà 300 tấn nhường đất mở_đường kết_nối sân_bay Long_Thành,0,0,0,Neutral
-12,11,"Thuê ‘_thần đèn ’ dời nhà 300 tấn , nhường đất mở_đường kết_nối sân_bay Long_Thành",5,0,5,Positive
-13,12,Siêu sân_bay Long_Thành sẽ có khu_vực lưu_trú 4 sao trở lên,11,2,9,Positive
-14,13,Vì sao 34 hãng hàng_không quốc_tế muốn lùi thời_gian khai_thác tại sân_bay Long_Thành ?,29,1,28,Positive
-15,14,Gấp rút đường kết_nối TP.HCM tới sân_bay Long_Thành,11,0,11,Positive
-16,15,100 nhà_giáo trẻ tiêu_biểu cấp Trung_ương hào_hứng tham_quan sân_bay Long_Thành,0,0,0,Neutral
-17,16,"Về quê tết năm nay , bay chặng nào có_thể chuyển qua sân_bay Long_Thành ?",1,0,1,Positive
-18,17,Siêu sân_bay Long_Thành trước ' giờ G ',31,14,17,Positive
-19,18,Nóng : Một_số gói_thầu quan_trọng của sân_bay Long_Thành trễ hẹn tới tháng 6.2027,21,12,9,Positive
-20,19,Sân_bay Long_Thành có kịp giảm tải cho Tân_Sơn_Nhất ?,13,2,11,Positive
-21,20,"Chốt phương_án kết_nối giao_thông từ TP.HCM , vùng ĐBSCL tới sân_bay Long_Thành",6,0,6,Positive
-22,21,Công_an thông_tin khu_vực cấm bay flycam ở sân_bay Long_Thành,3,5,-2,Negative/Cautionary
-23,22,Đồng_Nai tìm nhân_thân 5 mộ xưa ở đại_lộ kết_nối sân_bay Long_Thành,4,0,4,Positive
-24,23,Xem nhanh 20 h ngày 22.11 : Sân_bay Long_Thành khai_thác thế_nào dịp tết này | Mùa khô 2027 sẽ bất_thường ?,2,1,1,Positive
-25,24,Sân_bay Long_Thành dịp tết 2027 : Dự_kiến 30 - 40 chuyến mỗi ngày,2,1,1,Positive
-26,25,Đường_bay ra Hà_Nội sẽ ' mở hàng ' siêu sân_bay Long_Thành ngày khai_trương,6,1,5,Positive
-27,26,Vì sao nên lùi thời_hạn hoàn_thành sân_bay Long_Thành ?,38,17,21,Positive
-28,27,Một xã ở TP.HCM chuẩn_bị gì để đón khách từ sân_bay Long_Thành ?,12,0,12,Positive
-29,28,Phó thủ_tướng Thường_trực yêu_cầu khẩn_trương có báo_cáo đề_xuất điều_chỉnh tiến_độ dự_án sân_bay Long_Thành,20,9,11,Positive
-30,29,Hai đại_lộ cùng '_xẻ ' rừng cao_su mở_đường đến sân_bay Long_Thành,0,0,0,Neutral
-31,30,Hình_ảnh bay_hiệu chuẩn tại sân_bay Long_Thành giữa trời đêm,4,0,4,Positive
-32,31,"Thúc_đẩy giải_ngân vốn , bảo_đảm tiến_độ khai_thác siêu sân_bay Long_Thành",8,0,8,Positive
-33,32,Bay kiểm_tra để chuẩn_bị khai_thác sân_bay Long_Thành,8,0,8,Positive
-34,33,Lo sân_bay Long_Thành ' hụt hơi ' giai_đoạn nước rút,21,9,12,Positive
-35,34,Siêu sân_bay Long_Thành còn 4 hạng_mục khó về đích tháng 12,12,10,2,Positive
-36,35,Toàn cảnh 17 h : TP.HCM tổ_chức lại giao_thông 4 vòng xoay | Sân_bay Long_Thành khai_thác từ 24.12 ?,0,0,0,Neutral
-37,36,Chuyển_động 12 h : Thủ_đoạn lừa_đảo nhà_đất siêu_rẻ | Sân_bay Long_Thành dự_kiến khai_thác từ 24.12,0,0,0,Neutral
-38,37,Sân_bay Long_Thành dự_kiến đón chuyến bay thương_mại từ ngày 24.12,4,0,4,Positive
-39,38,Sân_bay Long_Thành trước ngày khai_thác,39,1,38,Positive
-40,39,"Đại_lộ kết_nối sân_bay Long_Thành : Phía tây sắp về đích , phía đông đã thành_hình",2,0,2,Positive
-41,40,Sân_bay Long_Thành dự_kiến khai_thác 366 chuyến bay mỗi tuần từ tháng 12,22,0,22,Positive
-42,41,"Siêu sân_bay Long_Thành sắp khai_thác thương_mại , từ TP.HCM đi đường nào ?",13,0,13,Positive
-43,42,Cận cảnh đại_lộ 8 làn xe xuyên rừng cao_su kết_nối sân_bay Long_Thành,0,0,0,Neutral
-44,43,"Đại_lộ thẳng_tắp 8 làn xe , xuyên rừng cao_su kết_nối sân_bay Long_Thành",0,0,0,Neutral
+3,2,Chính_thức báo_cáo Chính_phủ việc lùi khai_thác sân_bay Long_Thành gần 1 năm,17,4,13,Positive
+4,3,Diện_mạo cửa_ngõ sân_bay Long_Thành,24,0,24,Positive
+5,4,Trải_nghiệm làm hành_khách khởi_hành từ sân_bay Long_Thành sang Bangkok,2,1,1,Positive
+6,5,Lùi sân_bay Long_Thành tới tháng 10.2027 : Không thiệt mà_còn có lợi ?,15,10,5,Positive
+7,6,Đề_xuất lùi khai_thác sân_bay Long_Thành sang cuối 2027,21,15,6,Positive
+8,7,Những ' hành_khách ' đầu_tiên trải_nghiệm siêu sân_bay Long_Thành,13,1,12,Positive
+9,8,"Thuê ‘_thần đèn ’ dời nhà 300 tấn , nhường đất mở_đường kết_nối sân_bay Long_Thành",5,0,5,Positive
+10,9,Siêu sân_bay Long_Thành sẽ có khu_vực lưu_trú 4 sao trở lên,11,2,9,Positive
+11,10,Vì sao 34 hãng hàng_không quốc_tế muốn lùi thời_gian khai_thác tại sân_bay Long_Thành ?,29,1,28,Positive
+12,11,Gấp rút đường kết_nối TP.HCM tới sân_bay Long_Thành,11,0,11,Positive
+13,12,100 nhà_giáo trẻ tiêu_biểu cấp Trung_ương hào_hứng tham_quan sân_bay Long_Thành,0,0,0,Neutral
+14,13,"Về quê tết năm nay , bay chặng nào có_thể chuyển qua sân_bay Long_Thành ?",1,0,1,Positive
+15,14,Siêu sân_bay Long_Thành trước ' giờ G ',31,14,17,Positive
+16,15,Nóng : Một_số gói_thầu quan_trọng của sân_bay Long_Thành trễ hẹn tới tháng 6.2027,21,12,9,Positive
+17,16,Sân_bay Long_Thành có kịp giảm tải cho Tân_Sơn_Nhất ?,13,2,11,Positive
+18,17,"Chốt phương_án kết_nối giao_thông từ TP.HCM , vùng ĐBSCL tới sân_bay Long_Thành",6,0,6,Positive
+19,18,Công_an thông_tin khu_vực cấm bay flycam ở sân_bay Long_Thành,3,5,-2,Negative/Cautionary
+20,19,Đồng_Nai tìm nhân_thân 5 mộ xưa ở đại_lộ kết_nối sân_bay Long_Thành,4,0,4,Positive
+21,20,Sân_bay Long_Thành dịp tết 2027 : Dự_kiến 30 - 40 chuyến mỗi ngày,2,1,1,Positive
+22,21,Đường_bay ra Hà_Nội sẽ ' mở hàng ' siêu sân_bay Long_Thành ngày khai_trương,6,1,5,Positive
+23,22,Vì sao nên lùi thời_hạn hoàn_thành sân_bay Long_Thành ?,38,17,21,Positive
+24,23,Một xã ở TP.HCM chuẩn_bị gì để đón khách từ sân_bay Long_Thành ?,12,0,12,Positive
+25,24,Phó thủ_tướng Thường_trực yêu_cầu khẩn_trương có báo_cáo đề_xuất điều_chỉnh tiến_độ dự_án sân_bay Long_Thành,20,9,11,Positive
+26,25,Hai đại_lộ cùng '_xẻ ' rừng cao_su mở_đường đến sân_bay Long_Thành,0,0,0,Neutral
+27,26,Hình_ảnh bay_hiệu chuẩn tại sân_bay Long_Thành giữa trời đêm,4,0,4,Positive
+28,27,"Thúc_đẩy giải_ngân vốn , bảo_đảm tiến_độ khai_thác siêu sân_bay Long_Thành",8,0,8,Positive
+29,28,Bay kiểm_tra để chuẩn_bị khai_thác sân_bay Long_Thành,8,0,8,Positive
+30,29,Lo sân_bay Long_Thành ' hụt hơi ' giai_đoạn nước rút,21,9,12,Positive
+31,30,Siêu sân_bay Long_Thành còn 4 hạng_mục khó về đích tháng 12,12,10,2,Positive
+32,31,Sân_bay Long_Thành trước ngày khai_thác,39,1,38,Positive
+33,32,"Đại_lộ kết_nối sân_bay Long_Thành : Phía tây sắp về đích , phía đông đã thành_hình",2,0,2,Positive
+34,33,Sân_bay Long_Thành dự_kiến khai_thác 366 chuyến bay mỗi tuần từ tháng 12,22,0,22,Positive
+35,34,"Siêu sân_bay Long_Thành sắp khai_thác thương_mại , từ TP.HCM đi đường nào ?",13,0,13,Positive
+36,35,"Đại_lộ thẳng_tắp 8 làn xe , xuyên rừng cao_su kết_nối sân_bay Long_Thành",0,0,0,Neutral

@@ -71,6 +71,12 @@ def clean_text(value):
     return value or None
 
 
+def is_category(value, target):
+    if not value:
+        return False
+    return clean_text(value).casefold() == target.casefold()
+
+
 def tokenize_text(value):
     value = clean_text(value)
     if not value:
@@ -370,9 +376,16 @@ def scrape_and_parse(start=DEFAULT_START, end=DEFAULT_END):
         record = parse_article_html(response.content)
         record["title"] = record["title"] or article["title"]
         record["lastmod"] = article["lastmod"]
+        if is_category(record["category"], "video"):
+            continue
         records.append(record)
 
     output = pd.DataFrame(records, columns=ARTICLE_COLUMNS)
+    output = output[
+        ~output["category"].fillna("").map(
+            lambda category: is_category(category, "video")
+        )
+    ].copy()
     output.to_csv(ARTICLE_CSV, index=False, encoding="utf-8-sig")
     print(f"Wrote {len(output)} records to {ARTICLE_CSV}")
     return output
@@ -390,6 +403,12 @@ def load_article_data():
             f"{ARTICLE_CSV} is empty or has no header. Run the scraper/parser "
             "to regenerate article_data.csv."
         ) from error
+    if "category" in df.columns:
+        df = df[
+            ~df["category"].fillna("").map(
+                lambda category: is_category(category, "video")
+            )
+        ].copy()
     validate_article_data(df)
     return df
 
